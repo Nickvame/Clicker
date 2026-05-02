@@ -1,0 +1,40 @@
+.app-container {
+  display: flex;
+  justify-content: center; // Центрує по горизонталі
+  align-items: center;     // Центрує по вертикалі
+  min-height: 100vh;       // Розтягує контейнер на всю висоту екрана
+  background-image: url('../assets/images/watermarked_img_3701758972306009163.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.btn {
+  background: transparent; 
+  border: none;           
+  outline: none;          
+  cursor: pointer;        
+  padding: 0;             
+  transition: transform 0.1s ease;
+  position: relative; // Додали значення
+
+  &:active {
+    transform: scale(0.9); 
+  }
+
+  img {
+    display: block;
+    max-width: 300px;       
+    height: auto;
+    user-select: none; // Щоб картинку не можна було випадково виділити/перетягнути
+  }
+}
+body{
+  background-image: url('../assets/images/BackGround.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}

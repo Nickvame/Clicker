@@ -1,0 +1,41 @@
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url("../assets/images/watermarked_img_3701758972306009163.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease;
+  position: relative;
+}
+.btn:active {
+  transform: scale(0.9);
+}
+.btn img {
+  display: block;
+  max-width: 300px;
+  height: auto;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+body {
+  background-image: url("../assets/images/BackGround.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}/*# sourceMappingURL=App.css.map */
