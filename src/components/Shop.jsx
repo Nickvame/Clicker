@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const Shop = ({ 
   score, 
@@ -8,22 +9,23 @@ const Shop = ({
   autoClickPower, 
   setAutoClickPower, 
   activateBoost, 
-  isBoostActive 
+  isBoostActive,
+  clickLvl,      // Приймаємо пропсом з App.jsx
+  setClickLvl    // Приймаємо пропсом з App.jsx
 }) => {
-  // УСІ ХУКИ МАЮТЬ БУТИ ТУТ, НА ПОЧАТКУ
-  const [clickLvl, setClickLvl] = useState(1);
-  const [autoLvl, setAutoLvl] = useState(0);
-  const [managerLvl, setManagerLvl] = useState(0);
-  const [spiceLvl, setSpiceLvl] = useState(0);
-  const [boostCost, setBoostCost] = useState(1000);
+  // Усі інші хуки залишаються тут, бо вони потрібні тільки магазину
+  const [autoLvl, setAutoLvl] = useLocalStorage('shop_autoLvl', 0);
+  const [managerLvl, setManagerLvl] = useLocalStorage('shop_managerLvl', 0);
+  const [spiceLvl, setSpiceLvl] = useLocalStorage('shop_spiceLvl', 0);
+  const [boostCost, setBoostCost] = useLocalStorage('shop_boostCost', 1000);
 
   // Розрахунок цін
   const currentClickCost = Math.floor(10 * Math.pow(1.5, clickLvl - 1));
-  const currentAutoCost = Math.floor(0 * Math.pow(1.5, autoLvl));
+  const currentAutoCost = Math.floor(50 * Math.pow(1.5, autoLvl));
   const managerCost = Math.floor(500 * Math.pow(2, managerLvl));
   const spiceCost = Math.floor(300 * Math.pow(1.8, spiceLvl));
 
-  // Універсальна функція покупки (вже без хуків всередині)
+  // Універсальна функція покупки
   const buyUpgrade = (cost, action) => {
     if (score >= cost) {
       setScore(score - cost);
@@ -34,15 +36,15 @@ const Shop = ({
   };
 
   return (
-    <div className="shop-container">
-      <h2 className="shop-title">Upgrade Shop</h2>
+    <div className="shop-container chalkboard"> {/* Додав клас chalkboard для стилю дошки */}
+      <h2 className="shop-title">UPGRADE SHOP</h2>
       
       {/* 1. Золота лопатка */}
       <div className="shop-item">
         <span className='name'>Золота лопатка (Lvl {clickLvl})</span>
         <button onClick={() => buyUpgrade(currentClickCost, () => {
           setMultiplier(multiplier + 1);
-          setClickLvl(clickLvl + 1);
+          setClickLvl(clickLvl + 1); // Збільшуємо рівень, і бургер в App миттєво реагує!
         })}>Купити за: {currentClickCost}</button>
       </div>
 
@@ -55,16 +57,16 @@ const Shop = ({
         })}>Купити за: {currentAutoCost}</button>
       </div>
 
-      {/* 3. Секретні Спеції (множать силу автокліку) */}
+      {/* 3. Секретні Спеції */}
       <div className="shop-item">
         <span className='name'>Спеції (Lvl {spiceLvl})</span>
         <button onClick={() => buyUpgrade(spiceCost, () => {
           setAutoClickPower(prev => Math.floor(prev * 1.2) + 1);
-          setSpiceLvl(spiceLvl + 1);
+          spiceLvl(spiceLvl + 1);
         })}>Купити за: {spiceCost}</button>
       </div>
 
-      {/* 4. Менеджер (дає +10 до кліку) */}
+      {/* 4. Менеджер */}
       <div className="shop-item">
         <span className='name'>Менеджер (Lvl {managerLvl})</span>
         <button onClick={() => buyUpgrade(managerCost, () => {

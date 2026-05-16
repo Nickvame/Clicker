@@ -216,3 +216,192 @@ body {
     opacity: 0.5;
   }
 }/*# sourceMappingURL=App.css.map */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+/* Кнопка відкриття казино зліва */
+.casino-toggle-btn {
+  background: #d32f2f;
+  color: white;
+  border: 4px solid #5d4037;
+  border-radius: 6px;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #8b0000, 0 8px 15px rgba(0,0,0,0.4);
+  transition: all 0.1s;
+}
+.casino-toggle-btn:hover {
+  background: #f44336;
+}
+.casino-toggle-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #8b0000;
+}
+
+/* Затемнення фону при відкритті казино */
+.casino-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Саме віконце меню казино */
+.casino-modal {
+  width: 450px;
+  max-width: 90%;
+  text-align: center;
+  padding: 30px !important;
+  animation: floatUp 0.3s ease-out;
+}
+
+.casino-modal h2 {
+  color: #ffca28;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.casino-balance {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+.casino-balance span {
+  color: #ffca28;
+  font-weight: bold;
+}
+
+/* Кнопка закриття меню (хрестик) */
+.casino-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Блок вибору ставок */
+.bet-control p {
+  color: #81c784;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.bet-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.bet-buttons button {
+  background: #3e2723;
+  color: white;
+  border: 2px solid #5d4037;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+.bet-buttons button.active-bet, .bet-buttons button:hover {
+  background: #ffb300;
+  color: #3e2723;
+  border-color: #ffca28;
+}
+
+/* Велика кнопка "Крутити" */
+.casino-spin-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2e7d32;
+  width: 100%;
+}
+.casino-spin-btn:hover { background: #66bb6a; }
+.casino-spin-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* Повідомлення про результат */
+.casino-status-msg {
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-left: 5px solid #ffca28;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+  animation: pop 0.2s ease-out forwards;
+}
+/* Кнопки перемикання вкладок */
+.casino-tabs .tab-btn {
+  background: #3e2723;
+  color: #aaa;
+  border: 2px solid #5d4037;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.casino-tabs .tab-btn:hover:not(:disabled) {
+  color: #fff;
+  border-color: #ffb300;
+}
+.casino-tabs .tab-btn.active-tab {
+  background: #ffca28;
+  color: #3e2723;
+  border-color: #fff;
+}
+.casino-tabs .tab-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ігрові кнопки Блекджека (Взяти / Досить) */
+.bj-btn {
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 1;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+}
+.bj-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+/* Базовий клас для картинки бургера */
+.burger-image {
+  transition: filter 0.3s ease, transform 0.1s ease;
+}
+
+/* Ефект золотого свічення для бургера 30+ рівня */
+.burger-epic {
+  filter: drop-shadow(0 0 20px rgba(255, 202, 40, 0.6)) drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6)) !important;
+}
